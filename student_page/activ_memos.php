@@ -14,7 +14,6 @@
 // 選考メモDB一覧取得
 // ※ DB接続変数やテーブル構成に合わせて後から追加
 
-
 ?>
 
 <!-- htmlここから -->
@@ -24,6 +23,169 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>選考メモ一覧</title>
+  
+</head>
+<body>
+    <?php
+      $headerActivePage = 'memos';
+      $headerUserName = 'ユーザー名';
+
+      include __DIR__ . '/../header.php';
+      ?>
+
+  <main class="page-container">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">選考メモ一覧</h1>
+        <p class="page-description">企業ごとの選考状況やメモを確認できます。</p>
+      </div>
+      <button type="button" class="primary-button" id="openRegisterButton">＋ 新規登録</button>
+    </header>
+
+    <section class="panel">
+      <div class="filter-area">
+        <div class="form-item">
+          <label for="companyFilter">企業名</label>
+          <input type="text" id="companyFilter" placeholder="企業名で検索">
+        </div>
+
+        <div class="form-item">
+          <label for="statusFilter">選考状況</label>
+          <select id="statusFilter">
+            <option value="">すべて</option>
+            <option value="応募前">応募前</option>
+            <option value="書類選考">書類選考</option>
+            <option value="一次面接">一次面接</option>
+            <option value="二次面接">二次面接</option>
+            <option value="最終面接">最終面接</option>
+            <option value="内定">内定</option>
+            <option value="不採用">不採用</option>
+          </select>
+        </div>
+
+        <div class="form-item keyword-field">
+          <label for="keywordFilter">メモのキーワード</label>
+          <input type="text" id="keywordFilter" placeholder="メモの内容から検索">
+        </div>
+
+        <button type="button" class="secondary-button filter-button" id="clearFilterButton">条件をクリア</button>
+      </div>
+
+      <p class="result-count" id="resultCount">0件</p>
+
+      <div class="table-wrap">
+        <table class="memo-table">
+          <thead>
+            <tr>
+              <th>企業名</th>
+              <th>選考状況</th>
+              <th>次回選考日</th>
+              <th>メモ</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="memoTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新規登録モーダル -->
+  <div class="modal" id="registerModal" aria-hidden="true">
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="registerModalTitle">選考メモの新規登録</h2>
+        <button type="button" class="close-button" data-close="registerModal" aria-label="閉じる">×</button>
+      </div>
+
+      <form class="modal-form" id="registerForm">
+        <div class="form-item">
+          <label for="registerCompany">企業名 <span aria-hidden="true">*</span></label>
+          <input type="text" id="registerCompany" required maxlength="100" placeholder="例：株式会社〇〇">
+        </div>
+
+        <div class="form-item">
+          <label for="registerStatus">選考状況 <span aria-hidden="true">*</span></label>
+          <select id="registerStatus" required>
+            <option value="">選択してください</option>
+            <option value="応募前">応募前</option>
+            <option value="書類選考">書類選考</option>
+            <option value="一次面接">一次面接</option>
+            <option value="二次面接">二次面接</option>
+            <option value="最終面接">最終面接</option>
+            <option value="内定">内定</option>
+            <option value="不採用">不採用</option>
+          </select>
+        </div>
+
+        <div class="form-item">
+          <label for="registerDate">次回選考日</label>
+          <input type="date" id="registerDate">
+        </div>
+
+        <div class="form-item">
+          <label for="registerMemo">メモ</label>
+          <textarea id="registerMemo" placeholder="説明会や面接で聞いたこと、気になったことなど"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" data-close="registerModal">キャンセル</button>
+          <button type="submit" class="primary-button">登録する</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- 編集モーダル -->
+  <div class="modal" id="editModal" aria-hidden="true">
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editModalTitle">選考メモの編集</h2>
+        <button type="button" class="close-button" data-close="editModal" aria-label="閉じる">×</button>
+      </div>
+
+      <form class="modal-form" id="editForm">
+        <input type="hidden" id="editId">
+
+        <div class="form-item">
+          <label for="editCompany">企業名 <span aria-hidden="true">*</span></label>
+          <input type="text" id="editCompany" required maxlength="100">
+        </div>
+
+        <div class="form-item">
+          <label for="editStatus">選考状況 <span aria-hidden="true">*</span></label>
+          <select id="editStatus" required>
+            <option value="応募前">応募前</option>
+            <option value="書類選考">書類選考</option>
+            <option value="一次面接">一次面接</option>
+            <option value="二次面接">二次面接</option>
+            <option value="最終面接">最終面接</option>
+            <option value="内定">内定</option>
+            <option value="不採用">不採用</option>
+          </select>
+        </div>
+
+        <div class="form-item">
+          <label for="editDate">次回選考日</label>
+          <input type="date" id="editDate">
+        </div>
+
+        <div class="form-item">
+          <label for="editMemo">メモ</label>
+          <textarea id="editMemo"></textarea>
+        </div>
+
+        <div class="edit-actions">
+          <button type="button" class="danger-button" id="deleteButton">このメモを削除</button>
+          <div class="edit-actions-right">
+            <button type="button" class="secondary-button" data-close="editModal">キャンセル</button>
+            <button type="submit" class="primary-button">保存する</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
   <style>
     /* =============================
        基本設定
@@ -381,160 +543,6 @@
       }
     }
   </style>
-</head>
-<body>
-  <main class="page-container">
-    <header class="page-header">
-      <div>
-        <h1 class="page-title">選考メモ一覧</h1>
-        <p class="page-description">企業ごとの選考状況やメモを確認できます。</p>
-      </div>
-      <button type="button" class="primary-button" id="openRegisterButton">＋ 新規登録</button>
-    </header>
-
-    <section class="panel">
-      <div class="filter-area">
-        <div class="form-item">
-          <label for="companyFilter">企業名</label>
-          <input type="text" id="companyFilter" placeholder="企業名で検索">
-        </div>
-
-        <div class="form-item">
-          <label for="statusFilter">選考状況</label>
-          <select id="statusFilter">
-            <option value="">すべて</option>
-            <option value="応募前">応募前</option>
-            <option value="書類選考">書類選考</option>
-            <option value="一次面接">一次面接</option>
-            <option value="二次面接">二次面接</option>
-            <option value="最終面接">最終面接</option>
-            <option value="内定">内定</option>
-            <option value="不採用">不採用</option>
-          </select>
-        </div>
-
-        <div class="form-item keyword-field">
-          <label for="keywordFilter">メモのキーワード</label>
-          <input type="text" id="keywordFilter" placeholder="メモの内容から検索">
-        </div>
-
-        <button type="button" class="secondary-button filter-button" id="clearFilterButton">条件をクリア</button>
-      </div>
-
-      <p class="result-count" id="resultCount">0件</p>
-
-      <div class="table-wrap">
-        <table class="memo-table">
-          <thead>
-            <tr>
-              <th>企業名</th>
-              <th>選考状況</th>
-              <th>次回選考日</th>
-              <th>メモ</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="memoTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- 新規登録モーダル -->
-  <div class="modal" id="registerModal" aria-hidden="true">
-    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
-      <div class="modal-header">
-        <h2 class="modal-title" id="registerModalTitle">選考メモの新規登録</h2>
-        <button type="button" class="close-button" data-close="registerModal" aria-label="閉じる">×</button>
-      </div>
-
-      <form class="modal-form" id="registerForm">
-        <div class="form-item">
-          <label for="registerCompany">企業名 <span aria-hidden="true">*</span></label>
-          <input type="text" id="registerCompany" required maxlength="100" placeholder="例：株式会社〇〇">
-        </div>
-
-        <div class="form-item">
-          <label for="registerStatus">選考状況 <span aria-hidden="true">*</span></label>
-          <select id="registerStatus" required>
-            <option value="">選択してください</option>
-            <option value="応募前">応募前</option>
-            <option value="書類選考">書類選考</option>
-            <option value="一次面接">一次面接</option>
-            <option value="二次面接">二次面接</option>
-            <option value="最終面接">最終面接</option>
-            <option value="内定">内定</option>
-            <option value="不採用">不採用</option>
-          </select>
-        </div>
-
-        <div class="form-item">
-          <label for="registerDate">次回選考日</label>
-          <input type="date" id="registerDate">
-        </div>
-
-        <div class="form-item">
-          <label for="registerMemo">メモ</label>
-          <textarea id="registerMemo" placeholder="説明会や面接で聞いたこと、気になったことなど"></textarea>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="secondary-button" data-close="registerModal">キャンセル</button>
-          <button type="submit" class="primary-button">登録する</button>
-        </div>
-      </form>
-    </section>
-  </div>
-
-  <!-- 編集モーダル -->
-  <div class="modal" id="editModal" aria-hidden="true">
-    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-      <div class="modal-header">
-        <h2 class="modal-title" id="editModalTitle">選考メモの編集</h2>
-        <button type="button" class="close-button" data-close="editModal" aria-label="閉じる">×</button>
-      </div>
-
-      <form class="modal-form" id="editForm">
-        <input type="hidden" id="editId">
-
-        <div class="form-item">
-          <label for="editCompany">企業名 <span aria-hidden="true">*</span></label>
-          <input type="text" id="editCompany" required maxlength="100">
-        </div>
-
-        <div class="form-item">
-          <label for="editStatus">選考状況 <span aria-hidden="true">*</span></label>
-          <select id="editStatus" required>
-            <option value="応募前">応募前</option>
-            <option value="書類選考">書類選考</option>
-            <option value="一次面接">一次面接</option>
-            <option value="二次面接">二次面接</option>
-            <option value="最終面接">最終面接</option>
-            <option value="内定">内定</option>
-            <option value="不採用">不採用</option>
-          </select>
-        </div>
-
-        <div class="form-item">
-          <label for="editDate">次回選考日</label>
-          <input type="date" id="editDate">
-        </div>
-
-        <div class="form-item">
-          <label for="editMemo">メモ</label>
-          <textarea id="editMemo"></textarea>
-        </div>
-
-        <div class="edit-actions">
-          <button type="button" class="danger-button" id="deleteButton">このメモを削除</button>
-          <div class="edit-actions-right">
-            <button type="button" class="secondary-button" data-close="editModal">キャンセル</button>
-            <button type="submit" class="primary-button">保存する</button>
-          </div>
-        </div>
-      </form>
-    </section>
-  </div>
 
   <script>
     // =============================
