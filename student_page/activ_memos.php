@@ -27,11 +27,8 @@
 </head>
 <body>
     <?php
-      $headerActivePage = 'memos';
-      $headerUserName = 'ユーザー名';
-
       include __DIR__ . '/../header.php';
-      ?>
+    ?>
 
   <main class="page-container">
     <header class="page-header">
