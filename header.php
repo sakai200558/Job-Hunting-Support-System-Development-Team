@@ -400,7 +400,7 @@ function isActivePage($pages, $currentPage) {
 
 
         <!-- ログアウト -->
-        <a href="<?= $baseUrl ?>/logout.php" class="logout-button">
+        <a href="<?= $baseUrl ?>/login.php" class="logout-button">
 
             <span class="logout-icon">➡</span>
             <span>ログアウト</span>
