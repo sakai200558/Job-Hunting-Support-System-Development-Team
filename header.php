@@ -147,7 +147,15 @@ function isActivePage($pages, $currentPage) {
 .user-info {
     display: flex;
     align-items: center;
+    text-decoration: none;
     gap: 10px;
+    padding: 10px;
+    color: inherit;
+    border-radius: 10px;
+}
+
+.user-info:hover {
+    background-color: #7398df;
 }
 
 .user-icon {
@@ -397,23 +405,18 @@ function isActivePage($pages, $currentPage) {
     <!-- ユーザー情報・ログアウト -->
     <div class="header-user">
 
-        <div class="user-info">
-
+        <a href="<?= $baseUrl ?>/users.php" class="user-info">
             <div class="user-icon">●</div>
 
             <div class="user-text">
-
                 <span class="user-name">
                     <?= htmlspecialchars($headerUserName, ENT_QUOTES, 'UTF-8') ?> さん
                 </span>
-
                 <span class="user-role">
                     <?= htmlspecialchars($headerUserRole, ENT_QUOTES, 'UTF-8') ?>
                 </span>
-
             </div>
-
-        </div>
+        </a>
 
 
         <!-- ログアウト -->
