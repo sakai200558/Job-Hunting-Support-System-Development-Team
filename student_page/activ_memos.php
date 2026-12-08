@@ -196,7 +196,6 @@
 
     body {
       margin: 0;
-      padding: 32px 20px;
       background: #f3f6fb;
       color: #263445;
       font-family: "Yu Gothic", "Meiryo", sans-serif;
@@ -493,55 +492,6 @@
       gap: 10px;
     }
 
-    @media (max-width: 760px) {
-      body {
-        padding: 22px 12px;
-      }
-
-      .page-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .page-title {
-        font-size: 24px;
-      }
-
-      .filter-area {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .filter-area .keyword-field {
-        grid-column: 1 / -1;
-      }
-
-      .filter-button {
-        width: 100%;
-      }
-
-      .panel {
-        padding: 16px;
-      }
-    }
-
-    @media (max-width: 440px) {
-      .filter-area {
-        grid-template-columns: 1fr;
-      }
-
-      .filter-area .keyword-field {
-        grid-column: auto;
-      }
-
-      .edit-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .edit-actions-right {
-        justify-content: flex-end;
-      }
-    }
   </style>
 
   <script>

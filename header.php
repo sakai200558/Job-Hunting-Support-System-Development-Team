@@ -1,95 +1,412 @@
+
 <?php
 // =========================================================
 // JHS 共通ヘッダー
-// student_page 内の PHP ファイルから include して使用します。
 // =========================================================
 
-$headerActivePage = $headerActivePage ?? 'memos'; // home / memos / analysis / settings
-$headerUserName = $headerUserName ?? 'ユーザー';
-$headerLogoutUrl = $headerLogoutUrl ?? '../logout.php';
+// プロジェクトのルートURL
+$baseUrl = '/Job-Hunting-Support-System-Development-Team';
 
-// student_page 内のページから読み込む場合の初期リンク先
-$headerHomeUrl = $headerHomeUrl ?? '../home.php';
-$headerMemosUrl = $headerMemosUrl ?? 'activ_memos.php';
-$headerAnalysisUrl = $headerAnalysisUrl ?? 'self_analysis.php';
-$headerSettingsUrl = $headerSettingsUrl ?? 'settings.php';
+// 現在開いているPHPファイル名を取得
+$currentPage = basename($_SERVER['SCRIPT_NAME']);
 
-// HTMLへ出力する値をエスケープ
-$headerEscape = static function ($value): string {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-};
+// ユーザー情報（仮表示）
+$headerUserName = '山田 太郎';
+$headerUserRole = '学生';
+
+// 現在のページに応じてメニューを選択状態にする
+function isActivePage($pages, $currentPage) {
+    return in_array($currentPage, $pages, true) ? ' active' : '';
+}
 ?>
 
 <style>
-/* ================================
+/* ==========================
    JHS 共通ヘッダー
-   ================================ */
-.jhs-header,
-.jhs-header * {
-    box-sizing: border-box;
-}
+========================== */
 
 .jhs-header {
-    width: min(100%, 1600px);
-    margin: 0 auto 32px;
-    position: relative;
-    z-index: 100;
-    color: #243b5d;
-    font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
-}
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 24px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
 
-.jhs-header__inner {
-    min-height: 112px;
-    display: grid;
-    grid-template-columns: minmax(280px, 1fr) auto auto;
-    align-items: center;
-    gap: 24px;
-    padding: 18px 26px;
-    background: #fff;
-    border: 1px solid #dce6f3;
-    border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(39, 79, 130, .07);
-}
-
-/* ロゴ */
-.jhs-brand {
-    min-width: 0;
     display: flex;
     align-items: center;
-    gap: 26px;
-    color: inherit;
-    text-decoration: none;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: linear-gradient(
+        110deg,
+        #e1ebff 0%,
+        #edf3ff 50%,
+        #dce8ff 100%
+    );
+
+    border-bottom: 2px solid #8db5ff;
+    border-radius: 0;
+
+    box-shadow: 0 3px 8px rgba(83, 125, 190, 0.12);
+
 }
 
-.jhs-brand__logo {
-    flex: 0 0 auto;
-    color: #2466bd;
-    font-size: clamp(42px, 4vw, 58px);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -2px;
+/* ==========================
+   ロゴ
+========================== */
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 30px;
+
+    color: #356ac5;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
-.jhs-brand__divider {
-    width: 2px;
-    height: 64px;
-    flex: 0 0 2px;
-    background: #c9d8eb;
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
 }
 
-.jhs-brand__tagline {
-    color: #344b6e;
-    font-size: clamp(13px, 1.25vw, 18px);
-    font-weight: 500;
-    line-height: 1.6;
-    white-space: nowrap;
-}
+/* ==========================
+   ナビゲーション
+========================== */
 
-/* ナビゲーション */
-.jhs-nav {
+.header-nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-width: 0;
+    gap: 8px;
+    flex: 1;
 }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 14px 18px;
+    border-radius: 14px;
+
+    color: #465d91;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+/* アイコン */
+
+.nav-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ホバー */
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.65);
+    color: #2563c7;
+}
+
+/* 選択中 */
+
+.nav-item.active {
+    background: #ffffff;
+    color: #2462c5;
+
+    box-shadow: 0 3px 8px rgba(68, 113, 190, 0.15);
+}
+
+/* ==========================
+   ユーザー情報
+========================== */
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding-left: 22px;
+    border-left: 1px solid #9eb9e9;
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #c7d9fa;
+    color: #4775c5;
+    font-size: 20px;
+}
+
+.user-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.user-name {
+    color: #304d85;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.user-role {
+    color: #61759d;
+    font-size: 14px;
+}
+
+/* ==========================
+   ログアウト
+========================== */
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 18px;
+    border-radius: 12px;
+
+    background: #7398df;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.logout-button:hover {
+    background: #527fcf;
+}
+
+.logout-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ==========================
+   タブレット対応
+========================== */
+
+@media (max-width: 1100px) {
+
+    .jhs-header {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .header-logo {
+        padding: 6px 10px;
+        font-size: 1.6rem;
+    }
+
+    .logo-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-item {
+        padding: 12px 10px;
+        font-size: 15px;
+        gap: 5px;
+    }
+
+    .header-user {
+        gap: 10px;
+        padding-left: 12px;
+    }
+
+    .logout-button {
+        padding: 11px 12px;
+        font-size: 15px;
+    }
+
+    .user-name {
+        font-size: 15px;
+    }
+
+    .user-role {
+        font-size: 13px;
+    }
+}
+
+/* ==========================
+   スマートフォン対応
+========================== */
+
+@media (max-width: 768px) {
+
+    .jhs-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .header-logo {
+        font-size: 1.5rem;
+    }
+
+    .header-user {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .header-nav {
+        order: 3;
+        width: 100%;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .nav-item {
+        flex-shrink: 0;
+    }
+}
+</style>
+
+
+<!-- ==========================
+     ヘッダー本体
+========================== -->
+
+<header class="jhs-header">
+
+    <!-- ロゴ・システム名 -->
+    <div class="header-logo">
+
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M2 9L12 3L22 9L12 15L2 9Z"/>
+            <path d="M6 11.5V16C9.5 19 14.5 19 18 16V11.5"/>
+            <path d="M22 9V16"/>
+            <circle cx="22" cy="18" r="1"/>
+
+        </svg>
+
+        <span>JHS</span>
+
+    </div>
+
+
+    <!-- ナビゲーション -->
+    <nav class="header-nav">
+
+        <!-- ホーム -->
+        <a href="<?= $baseUrl ?>/home.php"
+           class="nav-item<?= isActivePage(['home.php'], $currentPage) ?>">
+
+            <span class="nav-icon">⌂</span>
+            <span>ホーム</span>
+
+        </a>
+
+
+        <!-- 志望企業 -->
+        <a href="<?= $baseUrl ?>/student_page/companies.php"
+           class="nav-item<?= isActivePage(['companies.php'], $currentPage) ?>">
+
+            <span class="nav-icon">▣</span>
+            <span>志望企業</span>
+
+        </a>
+
+
+        <!-- 選考メモ -->
+        <a href="<?= $baseUrl ?>/student_page/activ_memos.php"
+           class="nav-item<?= isActivePage(['activ_memos.php'], $currentPage) ?>">
+
+            <span class="nav-icon">✎</span>
+            <span>選考メモ</span>
+
+        </a>
+
+
+        <!-- 進捗状況 -->
+        <a href="<?= $baseUrl ?>/teacher_page/progress.php"
+           class="nav-item<?= isActivePage(['progress.php', 'student_detail.php'], $currentPage) ?>">
+
+            <span class="nav-icon">▥</span>
+            <span>進捗状況</span>
+
+        </a>
+
+
+        <!-- 管理者メニュー -->
+        <a href="<?= $baseUrl ?>/users.php"
+           class="nav-item<?= isActivePage(['users.php'], $currentPage) ?>">
+
+            <span class="nav-icon">⚙</span>
+            <span>管理者メニュー</span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- ユーザー情報・ログアウト -->
+    <div class="header-user">
+
+        <div class="user-info">
+
+            <div class="user-icon">●</div>
+
+            <div class="user-text">
+
+                <span class="user-name">
+                    <?= htmlspecialchars($headerUserName, ENT_QUOTES, 'UTF-8') ?> さん
+                </span>
+
+                <span class="user-role">
+                    <?= htmlspecialchars($headerUserRole, ENT_QUOTES, 'UTF-8') ?>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ログアウト -->
+        <a href="<?= $baseUrl ?>/logout.php" class="logout-button">
+
+            <span class="logout-icon">➡</span>
+            <span>ログアウト</span>
+
+        </a>
+
+    </div>
+
+</header>
