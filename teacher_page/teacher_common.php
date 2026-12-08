@@ -10,7 +10,7 @@ if (DEV_MODE && empty($_SESSION['user_id'])) {
 }
 
 // ★db.php は共通のDB接続ファイルを想定($pdo を用意するもの)。名前が違う場合はここだけ直す
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../db.php';
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 $pdo->exec('PRAGMA foreign_keys = ON');
