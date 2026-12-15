@@ -9,10 +9,25 @@
 // }
 
 // DB接続
-// require_once '../db_connect.php';
-
 // 選考メモDB一覧取得
-// ※ DB接続変数やテーブル構成に合わせて後から追加
+require_once __DIR__ . '/../db.php';
+
+// 選考メモ一覧を取得
+$sql = "
+    SELECT
+        selection_memos.id,
+        applications.company_name,
+        applications.status,
+        applications.next_event_date,
+        selection_memos.memo
+    FROM selection_memos
+    INNER JOIN applications
+        ON selection_memos.application_id = applications.id
+    ORDER BY selection_memos.created_at DESC
+";
+
+$stmt = $pdo->query($sql);
+$memos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
@@ -494,31 +509,22 @@
   <script>
     // =============================
     // サンプルデータ
-    // 実際のDBと接続するときは、この配列の代わりにPHPからデータを取得します。
-    // =============================
-    let memoList = [
-      {
-        id: 1,
-        company: "株式会社サンプル",
-        status: "一次面接",
-        date: "2026-12-10",
-        memo: "一次面接では、制作したWebアプリについて説明する。チーム開発で担当した機能を整理しておく。"
-      },
-      {
-        id: 2,
-        company: "テストシステム株式会社",
-        status: "書類選考",
-        date: "",
-        memo: "説明会で研修制度について質問した。配属先やリモートワークの条件も確認したい。"
-      },
-      {
-        id: 3,
-        company: "名古屋ソフトウェア株式会社",
-        status: "応募前",
-        date: "",
-        memo: "募集要項を確認する。初任給と勤務地、客先常駐の有無を調べる。"
-      }
-    ];
+      // 実際のDBと接続するときは、この配列の代わりにPHPからデータを取得します。
+      // =============================
+    let memoList = <?= json_encode(
+        array_map(function ($memo) {
+            return [
+                'id' => (int)$memo['id'],
+                'company' => $memo['company_name'],
+                'status' => $memo['status'],
+                'date' => $memo['next_event_date']
+                    ? date('Y-m-d', strtotime($memo['next_event_date']))
+                    : '',
+                'memo' => $memo['memo']
+            ];
+        }, $memos),
+        JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+    ) ?>;
 
     const tableBody = document.getElementById("memoTableBody");
     const resultCount = document.getElementById("resultCount");
