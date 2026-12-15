@@ -1,0 +1,138 @@
+/* css_home.css ホーム画面用スタイル */
+:root {
+    --main: #2563eb;
+    --main-dark: #1d4ed8;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --sub: #6b7280;
+    --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ---------- メイン ---------- */
+.home {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+.welcome h1 {
+    margin: 0 0 4px;
+    font-size: 1.6rem;
+}
+
+.welcome-text {
+    margin: 0 0 24px;
+    color: var(--sub);
+}
+
+/* ---------- カード ---------- */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    color: var(--sub);
+    border-left: 4px solid var(--main);
+    padding-left: 10px;
+}
+
+/* ---------- 直近の予定 ---------- */
+.event-company {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.event-date {
+    margin: 4px 0 12px;
+    font-size: 1.2rem;
+    color: var(--main-dark);
+}
+
+.event-meta {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--sub);
+}
+.badge-interview { background: #dc2626; }
+.badge-document  { background: #d97706; }
+.badge-other     { background: #6b7280; }
+
+.days-left {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.empty {
+    margin: 0;
+    color: var(--sub);
+}
+
+/* ---------- 遷移ボタン ---------- */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px;
+    background: var(--main);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.menu-btn:hover {
+    background: var(--main-dark);
+    transform: translateY(-2px);
+}
+
+.menu-btn-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.menu-btn-desc {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* ---------- スマホ対応 ---------- */
+@media (max-width: 600px) {
+    .menu { grid-template-columns: 1fr; }
+    .event-company { font-size: 1.3rem; }
+}
